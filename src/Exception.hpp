@@ -1,0 +1,24 @@
+#pragma once
+#include <exception>
+#include <string>
+
+class Exception : std::exception
+{
+public:
+    std::string desc;
+
+    Exception(std::string _desc)
+    {
+        desc = _desc;
+    };
+
+    Exception()
+    {
+        desc = "";
+    }
+
+    virtual const char *what() const noexcept
+    {
+        return desc.c_str();
+    }
+};
