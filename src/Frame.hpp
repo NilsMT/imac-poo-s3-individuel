@@ -3,12 +3,10 @@
 #include "Exception.hpp"
 #include "VectorT.hpp"
 
-#include <algorithm>
 #include <cassert>
 #include <cstddef>
 #include <initializer_list>
 #include <iostream>
-#include <limits>
 #include <vector>
 
 template <typename T, int n>
@@ -32,14 +30,11 @@ public:
         // check for nulls
         for (const Vec &v : _data)
         {
-            assert(v.norm() != 0.0 && "Frame::Frame : null vector not allowed");
-            assert(v.size() == static_cast<std::size_t>(n) && "Frame::Frame : vector of wrong dimension");
+            add(v);
         }
-
-        data = _data;
     }
 
-    Frame(std::size_t size)
+    Frame(size_t size)
     {
         data.reserve(size);
     }
@@ -47,7 +42,9 @@ public:
     Frame(std::initializer_list<Vec> vectors)
     {
         for (const Vec &v : vectors)
+        {
             add(v);
+        }
     }
 
     /////////////////////
@@ -58,12 +55,14 @@ public:
     Frame &operator=(const Frame &other)
     {
         if (this != &other)
+        {
             data = other.data;
+        }
         return *this;
     }
 
     // access operator
-    const Vec &operator[](const std::size_t &i) const
+    const Vec &operator[](const size_t &i) const
     {
         return data[i];
     }
@@ -87,10 +86,12 @@ public:
         }
 
         stream << "{\n";
-        for (std::size_t i = 0; i + 1 < f.size(); ++i)
+        for (size_t i = 0; i + 1 < f.size(); ++i)
+        {
             stream << "\t" << f[i] << ",\n";
+        }
 
-        stream << "\t" << f[f.size() - 1] << "\n}";
+        stream << "\t" << f[f.size() - 1] << "\n}\n";
 
         return stream;
     }
@@ -100,13 +101,15 @@ public:
     /////////////////////
 
     // size method
-    std::size_t size() const { return data.size(); }
+    size_t size() const { return data.size(); }
 
     // add method
     void add(const Vec &v)
     {
-        assert(v.norm() != 0.0 && "Frame::add : null vector not allowed");
-        assert(v.size() == static_cast<std::size_t>(n) && "Frame::add : vector of wrong dimension");
+        if (v.size() != (size_t)(n))
+        {
+            throw AddFrameException("Frame::add : vector of wrong dimension");
+        }
 
         data.push_back(v);
     }
@@ -114,20 +117,31 @@ public:
     // quality measure method
     double quality_measure(const Vec &v) const
     {
-        double nv = v.norm();
-        if (nv == 0.0)
-            throw Exception("Frame::quality_measure : null vector");
+        double best = 0.0;
 
-        double best = -std::numeric_limits<double>::infinity();
         for (const Vec &d : data)
-            best = std::max(best, static_cast<double>(d.dot(v)) / (d.norm() * nv));
+        {
+
+            size_t nb_inter = 0;
+            size_t nb_union = 0;
+
+            for (size_t i = 0; i < v.size(); ++i)
+            {
+                nb_union += (d[i] || v[i]);
+                nb_inter += (d[i] && v[i]);
+            }
+
+            double score = (nb_union == 0) ? 1.0 : (double)(nb_inter) / nb_union;
+
+            best = std::max(best, score);
+        }
 
         return best;
-    }
+    };
 
     // normalized quality measure method
     double normalized_quality_measure(const Vec &v) const
     {
-        return quality_measure(v) / static_cast<double>(size());
+        return quality_measure(v) / (double)(size());
     }
 };

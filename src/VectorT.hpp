@@ -2,6 +2,7 @@
 #pragma once
 
 #include "Exception.hpp"
+
 #include <algorithm>
 #include <cmath>
 #include <cstddef>
@@ -17,12 +18,12 @@ public:
     std::vector<T> data;
 
     // Constructor from a size
-    VectorT(const std::size_t size) : data(size)
+    VectorT(const size_t size) : data(size)
     {
     }
 
     // Constructor from a size that fills the vector with a constant
-    VectorT(const std::size_t size, const T &value) : data(size, value)
+    VectorT(const size_t size, const T &value) : data(size, value)
     {
     }
 
@@ -40,27 +41,40 @@ public:
     ~VectorT() = default;
 
     // Returns the size of a vector
-    std::size_t size() const { return data.size(); }
+    size_t size() const { return data.size(); }
 
     // Affectation operator
     VectorT &operator=(const VectorT &v)
     {
         if (&v == this)
+        {
             return *this;
+        }
 
         data = v.data;
 
         return *this;
     }
 
+    /*
+    both operator under are different because of a crash caused by
+    - https://dum-e.deib.polimi.it/docs/en/cpp/container/vector_bool/reference.html
+    - https://pvs-studio.com/en/blog/posts/cpp/1149/
+
+    It used : const T &operator[](const size_t &i) const
+    but bool as T broke the operator :(
+
+    bug pointed out by Claude because how tf was I supposed to know that 💀
+    (because I do not use flags, Claude used -Wreturn-local-addr and detected the error)
+    */
+
     // Access the ith element of a vector
-    T &operator[](const size_t &i)
+    typename std::vector<T>::reference operator[](const size_t &i)
     {
         return data[i];
     }
-
     // Access the ith element of a vector (const version)
-    const T &operator[](const size_t &i) const
+    typename std::vector<T>::const_reference operator[](const size_t &i) const
     {
         return data[i];
     }
@@ -70,7 +84,9 @@ public:
     VectorT operator+(const VectorT &v) const
     {
         if (v.size() != size())
+        {
             throw Exception("VectorT::operator+ : operand with incompatible size");
+        }
 
         VectorT result(size());
         std::transform(data.begin(), data.end(), v.data.begin(), result.data.begin(), std::plus<T>());
@@ -83,7 +99,9 @@ public:
     VectorT operator-(const VectorT &v) const
     {
         if (v.size() != size())
+        {
             throw Exception("VectorT::operator- : operand with incompatible size");
+        }
 
         VectorT result(size());
         std::transform(data.begin(), data.end(), v.data.begin(), result.data.begin(), std::minus<T>());
@@ -95,8 +113,10 @@ public:
     VectorT operator-() const
     {
         VectorT result(size());
-        for (std::size_t i = 0; i < size(); ++i)
+        for (size_t i = 0; i < size(); ++i)
+        {
             result[i] = -data[i];
+        }
 
         return result;
     }
@@ -105,8 +125,10 @@ public:
     VectorT operator*(const T &value) const
     {
         VectorT result(*this);
-        for (std::size_t i = 0; i < size(); ++i)
+        for (size_t i = 0; i < size(); ++i)
+        {
             result[i] *= value;
+        }
 
         return result;
     }
@@ -114,18 +136,22 @@ public:
     // Euclidean norm of a vector
     double norm() const
     {
-        return std::sqrt(static_cast<double>(dot(*this)));
+        return std::sqrt((double)(dot(*this)));
     }
 
     // Inner product between two vectors
     T dot(const VectorT &v) const
     {
         if (v.size() != size())
+        {
             throw Exception("VectorT::dot : vectors of incompatible size");
+        }
 
         T result = T();
-        for (std::size_t i = 0; i < size(); ++i)
+        for (size_t i = 0; i < size(); ++i)
+        {
             result += data[i] * v[i];
+        }
 
         return result;
     }
@@ -133,8 +159,10 @@ public:
     // Display contents of a vector
     void display() const
     {
-        for (std::size_t i = 0; i < data.size(); ++i)
+        for (size_t i = 0; i < data.size(); ++i)
+        {
             std::cout << data[i] << " ";
+        }
         std::cout << std::endl;
     }
 
@@ -154,11 +182,27 @@ public:
         }
 
         stream << "(";
-        for (std::size_t i = 0; i + 1 < v.size(); ++i)
+        for (size_t i = 0; i + 1 < v.size(); ++i)
+        {
             stream << v[i] << ", ";
-
+        }
         stream << v[v.size() - 1] << ")";
 
         return stream;
+    }
+
+    // Overloaded == operator (for the std::find)
+    bool operator==(const VectorT<T> &other) const
+    {
+        if (data.size() != other.data.size())
+            return false;
+
+        for (size_t i = 0; i < data.size(); ++i)
+        {
+            if (data[i] != other.data[i])
+                return false;
+        }
+
+        return true;
     }
 };

@@ -11,6 +11,7 @@
 // g++ -Wall -O2 -std=c++11 ex6_3.cpp VectorD.cpp -o ex6_3
 
 #include "Exception.hpp"
+
 #include <iostream>
 #include <string>
 #include <cmath>
@@ -27,12 +28,12 @@ public:
     std::vector<double> data;
 
     // Constructor from a size
-    VectorD(const std::size_t size) : data(size)
+    VectorD(const size_t size) : data(size)
     {
     }
 
     // Constructor from a size that fills the vector with a constant
-    VectorD(const std::size_t size, const double &value) : data(size, value)
+    VectorD(const size_t size, const double &value) : data(size, value)
     {
     }
 
@@ -50,13 +51,15 @@ public:
     ~VectorD() = default;
 
     // Returns the size of a vector
-    std::size_t size() const { return data.size(); }
+    size_t size() const { return data.size(); }
 
     // Affectation operator
     VectorD &operator=(const VectorD &v)
     {
         if (&v == this)
+        {
             return *this;
+        }
 
         data = v.data;
 
@@ -110,7 +113,9 @@ public:
     {
         VectorD result(size());
         for (size_t i = 0; i < size(); ++i)
+        {
             result[i] = -data[i];
+        }
 
         return result;
     }
@@ -120,7 +125,9 @@ public:
     {
         VectorD result(*this);
         for (size_t i = 0; i < size(); ++i)
+        {
             result[i] *= value;
+        }
 
         return result;
     }
@@ -145,7 +152,9 @@ public:
 
         double result = 0.0;
         for (size_t i = 0; i < size(); ++i)
+        {
             result += data[i] * v[i];
+        }
 
         return result;
     }
@@ -154,7 +163,9 @@ public:
     void display() const
     {
         for (size_t i = 0; i < data.size(); ++i)
+        {
             std::cout << data[i] << " ";
+        }
         std::cout << std::endl;
     }
 
@@ -175,7 +186,9 @@ public:
 
         stream << "(";
         for (unsigned int i = 0; i < v.size() - 1; ++i)
+        {
             stream << v[i] << ", ";
+        }
 
         stream << v[v.size() - 1] << ")";
 

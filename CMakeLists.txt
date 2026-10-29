@@ -12,6 +12,7 @@ endif()
 add_executable(projetpoo
     src/main.cpp
     src/Frame.hpp
+    src/MinimalFrame.hpp
     src/Frame3D.hpp
     src/VectorD.hpp
 )

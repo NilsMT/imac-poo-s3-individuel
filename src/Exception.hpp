@@ -22,3 +22,11 @@ public:
         return desc.c_str();
     }
 };
+
+class AddFrameException : public Exception
+{
+public:
+    AddFrameException(std::string _desc) : Exception(_desc)
+    {
+    }
+};

@@ -1,32 +1,37 @@
-#include "Frame3D.hpp"
+#include "Frame.hpp"
+#include "MinimalFrame.hpp"
 #include <iostream>
 
-int main()
+void myCode()
 {
-    Frame3D f1 = {{1, 0, 0}, {-1, 0, 0}, {0, 1, 0}, {0, -1, 0}, {0, 0, 1}, {0, 0, -1}};
-    Frame3D f2 = {{1, 0, 0}, {0, 1, 0}, {0, 0, 1}, {-1 / sqrt(3), -1 / sqrt(3), -1 / sqrt(3)}};
-    Frame3D f3 = f1 + f2;
+    using T = bool;
+    const int n = 4;
 
+    Frame<T, n> f1 = {{true, false, false, false}, {false, true, false, false}, {false, false, true, false}, {false, false, false, true}};
+    Frame<T, n> f2 = {{true, false, true, false}, {false, true, false, true}};
+    MinimalFrame<T, n> mf1(f1);
+    MinimalFrame<T, n> mf2(f2);
     // test
-    VectorD v1 = {{1 / sqrt(3), 1 / sqrt(3), 1 / sqrt(3)}};
-    VectorD v2 = {{1 - (1 / sqrt(3)), -1 / sqrt(3), -1 / sqrt(3)}};
-
-    std::cout << v1 << "\n";
-    std::cout << v2 << "\n";
+    VectorT<T> v1 = {true, true, false, false};
 
     std::cout << "q(f1,v1): " << f1.quality_measure(v1) << "\n";
     std::cout << "q(f2,v1): " << f2.quality_measure(v1) << "\n";
-    std::cout << "q(f3,v1): " << f3.quality_measure(v1) << "\n";
-    std::cout << "q(f1,v2): " << f1.quality_measure(v2) << "\n";
-    std::cout << "q(f2,v2): " << f2.quality_measure(v2) << "\n";
-    std::cout << "q(f3,v2): " << f3.quality_measure(v2) << "\n";
 
-    std::cout << "qn(f1,v1): " << f1.normalized_quality_measure(v1) << "\n";
-    std::cout << "qn(f2,v1): " << f2.normalized_quality_measure(v1) << "\n";
-    std::cout << "qn(f3,v1): " << f3.normalized_quality_measure(v1) << "\n";
-    std::cout << "qn(f1,v2): " << f1.normalized_quality_measure(v2) << "\n";
-    std::cout << "qn(f2,v2): " << f2.normalized_quality_measure(v2) << "\n";
-    std::cout << "qn(f3,v2): " << f3.normalized_quality_measure(v2) << "\n";
+    std::cout << "qn(mf1,v1): " << mf1.normalized_quality_measure(v1) << "\n";
+    std::cout << "qn(mf2,v1): " << mf2.normalized_quality_measure(v1) << "\n";
+}
+
+int main()
+{
+    try
+    {
+        myCode();
+    }
+    catch (const AddFrameException &e)
+    {
+        std::cerr << e.what() << '\n';
+        return 1;
+    }
 
     return 0;
 }
