@@ -1,37 +1,38 @@
-#include "Frame.hpp"
-#include "MinimalFrame.hpp"
+#include "PrimitiveFrame.hpp"
 #include <iostream>
-
-void myCode()
-{
-    using T = bool;
-    const int n = 4;
-
-    Frame<T, n> f1 = {{true, false, false, false}, {false, true, false, false}, {false, false, true, false}, {false, false, false, true}};
-    Frame<T, n> f2 = {{true, false, true, false}, {false, true, false, true}};
-    MinimalFrame<T, n> mf1(f1);
-    MinimalFrame<T, n> mf2(f2);
-    // test
-    VectorT<T> v1 = {true, true, false, false};
-
-    std::cout << "q(f1,v1): " << f1.quality_measure(v1) << "\n";
-    std::cout << "q(f2,v1): " << f2.quality_measure(v1) << "\n";
-
-    std::cout << "qn(mf1,v1): " << mf1.normalized_quality_measure(v1) << "\n";
-    std::cout << "qn(mf2,v1): " << mf2.normalized_quality_measure(v1) << "\n";
-}
+#include <numeric>
 
 int main()
 {
-    try
+    const int n = 2;
+    const int val_max = 3;
+
+    // creating a frame from (-val_max, -n) to (val_max, n)
+    // (-3,-2) -> (3,2)
+    PrimitiveFrame<n> largest(val_max);
+    for (int a = -val_max; a <= val_max; ++a)
     {
-        myCode();
+        for (int b = -val_max; b <= val_max; ++b)
+        {
+            if (std::gcd(a, b) == 1)
+            {
+                largest.add({a, b});
+            }
+        }
     }
-    catch (const AddFrameException &e)
-    {
-        std::cerr << e.what() << '\n';
-        return 1;
-    }
+
+    // f6
+    PrimitiveFrame<n> f6(val_max, {{1, 0}, {-1, 0}, {0, 1}, {0, -1}});
+
+    VectorT<int> v = {-2, 2};
+
+    std::cout << largest;
+
+    std::cout << "size(largest): " << largest.size() << "\n";
+    std::cout << "q(largest,v):  " << largest.quality_measure(v) << "\n";
+    std::cout << "qn(largest,v): " << largest.normalized_quality_measure(v) << "\n";
+    std::cout << "q(f6,v):       " << f6.quality_measure(v) << "\n";
+    std::cout << "qn(f6,v):      " << f6.normalized_quality_measure(v) << "\n";
 
     return 0;
 }

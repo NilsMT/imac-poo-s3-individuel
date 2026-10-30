@@ -49,6 +49,8 @@ We can indeed see the Minimal F3 is performing a little better dues to his size 
 ## Question g)
 
 ```
+size(f4): 4
+size(f5): 2
 q(f4,v3): 0.5
 q(f5,v3): 0.333333
 qn(mf4,v3): 0.125
@@ -59,4 +61,35 @@ F4 is a better Frame, however when normalized it is F5 that is better due to its
 
 # Part 3
 
-> TODO entirely
+For creating the largest possible frame :
+
+```cpp
+    const int n = 2;
+    const int val_max = 3;
+
+    // creating a frame from (-val_max, -n) to (val_max, n)
+    // (-3,-2) -> (3,2)
+    PrimitiveFrame<n> largest(val_max);
+    for (int a = -val_max; a <= val_max; ++a)
+    {
+        for (int b = -val_max; b <= val_max; ++b)
+        {
+            if (std::gcd(a, b) == 1)
+            {
+                largest.add({a, b});
+            }
+        }
+    }
+```
+
+```
+size(largest): 32
+size(f6): 4
+q(largest,v):  1
+qn(largest,v): 0.03125
+q(f6,v):       0.5
+qn(f6,v):      0.125
+```
+
+The quality is good on the largest frame possible, because it contains a vector with the same direction as v,
+however as it got way more vectors inside (32) compared to than f6 (4) when normalized f6 is better

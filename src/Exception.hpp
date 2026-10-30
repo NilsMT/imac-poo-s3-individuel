@@ -30,3 +30,11 @@ public:
     {
     }
 };
+
+class AddPrimitiveFrameException : public Exception
+{
+public:
+    AddPrimitiveFrameException(std::string _desc) : Exception(_desc)
+    {
+    }
+};

@@ -13,8 +13,11 @@ public:
 
     using Base::Base; // inherit Frame's constructors
 
-    // Constructor from Frame
-    MinimalFrame(const Frame<T, n> &f)
+    /////////////////////
+    // constructor + destructor
+    /////////////////////
+
+    MinimalFrame(const Base &f)
     {
         for (const Vec &v : f.data)
         {
@@ -36,7 +39,7 @@ public:
 
         if (std::find(this->data.begin(), this->data.end(), v) != this->data.end())
         {
-            return; // premature end
+            return; // premature end because it already exist
         }
 
         this->data.push_back(v);
