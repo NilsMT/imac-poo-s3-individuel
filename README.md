@@ -82,6 +82,8 @@ For creating the largest possible frame :
     }
 ```
 
+## Question e)
+
 ```
 size(largest): 32
 size(f6): 4
