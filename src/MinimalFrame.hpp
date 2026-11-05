@@ -32,7 +32,7 @@ public:
     // add method
     void add(const Vec &v)
     {
-        if (v.size() != static_cast<size_t>(n))
+        if (v.size() != (size_t)(n))
         {
             throw AddFrameException("Frame::add : vector of wrong dimension");
         }

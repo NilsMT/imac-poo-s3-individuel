@@ -1,6 +1,14 @@
-# Part 1
+# IMAC-POO-S3-INDIVIDUEL
 
-## Question h)
+Project done by `Nils MOREAU--THOMAS` under the course of 8 painful hours<br>
+This projet made me cry blood but its ok,<br>
+I am now clinically insane<br>
+
+Some of Its core components was pumped out from a previous lab (`VectorD` but now heavily modified)
+
+## Part 1
+
+### Question h)
 
 ```
 v1 = (0.57735, 0.57735, 0.57735)
@@ -24,9 +32,9 @@ qn(f3,v2): 0.0627963
 The best frames for the two vectors are F1 and F3, by the way they both got the same values as F3 has F1's vectors.
 As for the normalized quality, f2 does a better job because it is smaller in size, f2 is less affected by the normalization compared to the other two.
 
-# Part 2
+## Part 2
 
-## Question f)
+### Question f)
 
 ```
 q(f1,v1): 0.333333
@@ -46,7 +54,7 @@ qn(mf3,v2): 0.142857
 
 We can indeed see the Minimal F3 is performing a little better dues to his size being reduced because it had 3 duplicates. From what I experienced the type (`float` or `double`) of the Frame doesn't influence the result.
 
-## Question g)
+### Question g)
 
 ```
 size(f4): 4
@@ -59,7 +67,7 @@ qn(mf5,v3): 0.166667
 
 F4 is a better Frame, however when normalized it is F5 that is better due to its smaller size
 
-# Part 3
+## Part 3
 
 For creating the largest possible frame :
 
@@ -82,7 +90,7 @@ For creating the largest possible frame :
     }
 ```
 
-## Question e)
+### Question e)
 
 ```
 size(largest): 32

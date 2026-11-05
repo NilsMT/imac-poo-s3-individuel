@@ -121,7 +121,7 @@ public:
 
         for (const Vec &d : data)
         {
-
+            // may use an unsigned int instead
             size_t nb_inter = 0;
             size_t nb_union = 0;
 
